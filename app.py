@@ -71,3 +71,9 @@ st.write("### Subject-wise Marks")
 
 for subject, mark in zip(subjects, marks):
     st.write(f"{subject}: {mark}/100")
+st.metric("Grade", grade)if all(mark >= 33 for mark in marks):
+    status = "PASS"
+else:
+    status = "FAIL"
+
+st.metric("Result Status", status)
