@@ -59,7 +59,6 @@ else:
     grade = "Fail"
 
 st.metric("Grade", grade)
-st.metric("Grade", grade)st.divider()
 
 st.subheader("🏆 Student Result Card")
 
