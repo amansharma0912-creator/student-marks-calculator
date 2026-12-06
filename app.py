@@ -45,3 +45,17 @@ if st.button("Calculate Result"):
             st.error("Result: FAIL")
 
 st.caption("Made with Python and Streamlit")
+if percentage >= 90:
+    grade = "A+"
+elif percentage >= 80:
+    grade = "A"
+elif percentage >= 70:
+    grade = "B"
+elif percentage >= 60:
+    grade = "C"
+elif percentage >= 33:
+    grade = "D"
+else:
+    grade = "Fail"
+
+st.metric("Grade", grade)
