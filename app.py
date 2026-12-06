@@ -75,5 +75,4 @@ st.metric("Grade", grade)if all(mark >= 33 for mark in marks):
     status = "PASS"
 else:
     status = "FAIL"
-
 st.metric("Result Status", status)
