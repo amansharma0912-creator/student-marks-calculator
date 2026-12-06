@@ -59,3 +59,16 @@ else:
     grade = "Fail"
 
 st.metric("Grade", grade)
+st.metric("Grade", grade)st.divider()
+
+st.subheader("🏆 Student Result Card")
+
+st.write(f"**Student Name:** {name}")
+st.write(f"**Total Marks:** {total}/500")
+st.write(f"**Percentage:** {percentage:.2f}%")
+st.write(f"**Grade:** {grade}")
+
+st.write("### Subject-wise Marks")
+
+for subject, mark in zip(subjects, marks):
+    st.write(f"{subject}: {mark}/100")
