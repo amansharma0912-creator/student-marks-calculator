@@ -1,0 +1,47 @@
+
+import streamlit as st
+
+st.set_page_config(
+    page_title="Student Marks Calculator",
+    page_icon="📚",
+    layout="centered"
+)
+
+st.title("📚 Student Marks Calculator")
+st.write("Calculate your total marks and percentage.")
+
+name = st.text_input("Enter Student Name")
+
+st.subheader("Enter Subject Marks")
+
+subjects = ["Physics", "Chemistry", "Maths", "English", "Hindi"]
+
+marks = []
+
+for subject in subjects:
+    mark = st.number_input(
+        subject,
+        min_value=0,
+        max_value=100,
+        value=0,
+        step=1
+    )
+    marks.append(mark)
+
+if st.button("Calculate Result"):
+    if not name.strip():
+        st.warning("Please enter student name.")
+    else:
+        total = sum(marks)
+        percentage = total / 5
+
+        st.success(f"Result for {name}")
+        st.metric("Total Marks", f"{total}/500")
+        st.metric("Percentage", f"{percentage:.2f}%")
+
+        if all(mark >= 33 for mark in marks):
+            st.success("Congratulations! PASS 🎉")
+        else:
+            st.error("Result: FAIL")
+
+st.caption("Made with Python and Streamlit")
